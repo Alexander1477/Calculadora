@@ -3,6 +3,8 @@
 import time
 import sys
 import os
+import math
+import cmath
 #======================
 
 #VARIABLES
@@ -177,14 +179,28 @@ def ant_division():
 #-------------------
 #FORMULA GENERAL
 def formula_general():
-    a = float(input("Introduce el valor de a: "))
-    b = float(input("Introduce el valor de b: "))
-    c = float(input("Introduce el valor de c: "))
-    discriminante = (b * b) - (4 * a * c)
-    if discriminante >= 0:
-        print("xd")
-    else:
-        print(f"La discriminante es negativa: {discriminante}")
+    while True:
+        a = float(input("Introduce el valor de a: "))
+        if a == 0:
+            print("el valor de 'a' no puede valer 0.")
+            continue
+        b = float(input("Introduce el valor de b: "))
+        c = float(input("Introduce el valor de c: "))
+        discriminante = (b * b) - (4 * a * c)
+        if discriminante >= 0:
+            raiz = math.sqrt(discriminante)
+            x1 = (- b + raiz)/(2 * a)
+            x2 = (- b - raiz)/(2 * a)
+            print(f"x1 = {x1}")
+            print(f"x2 = {x2}")
+            input("\nPresiona ENTER para continuar...")
+            os.system("cls")
+            return
+        else:
+            print(f"La discriminante es negativa: {discriminante}, no tiene solucion.")
+            input("\nPresiona ENTER para continuar...")
+            os.system("cls")
+            return
 #-------------------
 
 #===================================
@@ -234,6 +250,9 @@ def operaciones_basicas():
 #FUNCION CON LAS FORMULAS
 #========================
 def formulas():
+    global est_fase1
+
+    opcion = 0
     print("Que deseas realizar?")
     print("1. Formula general")
     print("2. Binomios cuadrados")
@@ -247,7 +266,12 @@ def formulas():
 
     if opcion == 1:
         opcion = 0
+        formula_general()
+        est_fase1 = 0
 
+    elif opcion == 4:
+        opcion = 0
+        est_fase1 = 0
 
 #============
 #MENU INICIAL
