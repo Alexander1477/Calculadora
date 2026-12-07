@@ -8,7 +8,6 @@ from formulas import(
 )
 
 def formulas():
-    global est_fase1
 
     opcion = 0
     print("Que deseas realizar?")
@@ -25,8 +24,7 @@ def formulas():
     if opcion == 1:
         opcion = 0
         formula_general()
-        est_fase1 = 0
 
     elif opcion == 4:
         opcion = 0
-        est_fase1 = 0
+        return
